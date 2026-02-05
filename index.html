@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Continue</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:#0d0d0d;
+    color:#fff;
+    font-family:Arial, sans-serif;
+    text-align:center;
+  }
+  button{
+    padding:14px 30px;
+    font-size:18px;
+    background:#00ff99;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+  }
+  video{
+    width:90%;
+    max-width:500px;
+    margin-top:20px;
+    display:none;
+  }
+</style>
+</head>
+
+<body>
+
+<h2 id="title">Click Continue</h2>
+<button id="btn">Continue (1/10)</button>
+
+<video id="video" controls>
+  <source src="YOUR_VIDEO_LINK.mp4" type="video/mp4">
+  Your browser does not support video.
+</video>
+
+<script>
+  let ads = [
+    "https://adstera-link-1.com",
+    "https://adstera-link-2.com",
+    "https://adstera-link-3.com",
+    "https://adstera-link-4.com",
+    "https://adstera-link-5.com",
+    "https://adstera-link-6.com",
+    "https://adstera-link-7.com",
+    "https://adstera-link-8.com",
+    "https://adstera-link-9.com",
+    "https://adstera-link-10.com"
+  ];
+
+  let step = 0;
+  let btn = document.getElementById("btn");
+  let title = document.getElementById("title");
+  let video = document.getElementById("video");
+
+  btn.onclick = function(){
+    if(step < ads.length){
+      window.open(ads[step], "_blank"); // REAL CLICK
+      step++;
+      btn.innerText = "Continue (" + (step+1) + "/10)";
+    } else {
+      // Show video at end
+      btn.style.display = "none";
+      title.innerText = "Video is ready";
+      video.style.display = "block";
+      video.play();
+    }
+  };
+</script>
+
+</body>
+</html>
